@@ -1,0 +1,80 @@
+#############################################################################################################
+######                 Oracle 19c deployment user configuration variables for AWS FSx/EC2              ######
+######                 Consolidate all variables from ontap, linux and oracle                          ######
+######                 Created by AJC 02/28/2023                                                       ######
+#############################################################################################################
+
+#############################################################################################################
+######                 Ontap env specific config variables                                             ######
+#############################################################################################################
+
+#Please Enter FSx Cluster Name
+fsx_cluster_name: FsxId03342a82ed2c9d827
+
+#Please Enter FSx Cluster management IP (Output from FSx/EC2 provision toolkit)
+fsx_cluster_ip: 172.30.14.19
+
+#Please Enter FSx cluster inter-cluster IP
+fsx_inter_ip: 172.30.14.4
+
+#Please Enter FSx SVM name and management IP
+fsx_svm_name: svm_ora
+fsx_svm_mgmt_lif: 172.30.14.5
+
+#Please Enter NFS Lif for fsx vserver (Once FSx is Created Add this Variable to all templates)
+fsx_nfs_lif: 172.30.14.5
+
+# CA_signed_certificates (ONLY CHANGE to 'true' IF YOU ARE USING CA SIGNED CERTIFICATES
+ca_signed_certs: false
+
+# iSCSI volumes/luns. Volume named after hosts name followed by logical volumes names for oracle host 1.
+# For multiple hosts deployment, add addtional volumes for addtional hosts and also add the luns list to 
+# host_vars as host_luns_iscsi variable.
+# u01 - Oracle binary
+# u02 - Oracle data
+# u03 - Oracle redo
+
+ora_vols_iscsi:
+  - {vol_name: "{{groups.oracle[0]}}_u01", vol_size:  50, type: linux, aggr_name: aggr1}
+  - {vol_name: "{{groups.oracle[0]}}_u02", vol_size: 100, type: linux, aggr_name: aggr1}
+  - {vol_name: "{{groups.oracle[0]}}_u03", vol_size: 100, type: linux, aggr_name: aggr1}
+
+ora_luns_biny:
+  - {lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40}
+
+ora_luns_data:
+  - {lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20}
+  - {lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20}
+  - {lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20}
+  - {lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20}
+
+ora_luns_logs:
+  - {lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40}
+  - {lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40}
+
+#############################################################################################################
+###                   Linux env specific config variables                                                 ###
+#############################################################################################################
+
+# Mount points or logical volumes name
+mount_points:
+  - /u01
+  - /u02
+  - /u03
+
+# RHEL subscription if available
+redhat_sub_username: allen.cao@netapp.com	       	
+redhat_sub_password: "!23@NetApp"
+
+# Required if NetApp SnapCenter is to be deployed to protect database
+java_version: java-1.8.0-openjdk.x86_64
+
+#############################################################################################################
+###                   Oracle DB env specific config variables                                             ###
+#############################################################################################################
+
+# Database domain name
+db_domain: solutions.netapp.com
+
+# Set initial password for all required Oracle passwords. Change them after installation.
+initial_pwd_all: NetApp!23

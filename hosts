@@ -1,0 +1,7 @@
+#ONTAP Host
+[ontap]
+172.30.14.48
+
+#Oracle hosts
+[oracle]
+ora_01
