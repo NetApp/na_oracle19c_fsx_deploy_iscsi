@@ -1,0 +1,41 @@
+---
+- block:
+    - name: Gather FSx iscsi addresses and svm name
+      na_ontap_info:
+        hostname: '{{ inventory_hostname }}'
+        username: '{{ username }}'
+        password: '{{ password }}'
+        validate_certs: false
+        https: true
+        gather_subset:
+          - vserver_info
+          - net_interface_info
+      register: ontap
+
+    - set_fact:
+        fsx_svm_name: "{{ ontap.ontap_info.vserver_info[item].vserver_name }}"
+      with_items: "{{ ontap.ontap_info.vserver_info }}"
+      when: 
+        - ontap.ontap_info.vserver_info[item].vserver_type == "data"
+
+    - set_fact:
+        fsx_iscsi_1: "{{ ontap.ontap_info.net_interface_info[item].address }}"
+      with_items: "{{ ontap.ontap_info.net_interface_info }}"
+      when:
+        - ontap.ontap_info.net_interface_info[item].interface_name == "iscsi_1"
+      delegate_facts: true
+      delegate_to: '{{ groups.oracle[0] }}'
+
+    - set_fact:
+        fsx_iscsi_2: "{{ ontap.ontap_info.net_interface_info[item].address }}"
+      with_items: "{{ ontap.ontap_info.net_interface_info }}"
+      when:
+        - ontap.ontap_info.net_interface_info[item].interface_name == "iscsi_2"
+      delegate_facts: true
+      delegate_to: '{{ groups.oracle[0] }}'
+
+  tags:
+    - gather_fsx_info
+    - create_vols
+    - create_luns
+    - create_vols_luns

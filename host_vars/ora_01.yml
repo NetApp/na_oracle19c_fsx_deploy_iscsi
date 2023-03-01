@@ -1,21 +1,21 @@
 # User configurable Oracle host specific parameters
 
 # Oracle host IP address
-ansible_host: 13.65.63.157
+ansible_host: 172.30.15.11
 
 # Oracle iSCSI luns, match up to ora_luns_iscsi in vars.yml file for each host to be deployed
 host_luns_biny:
-  - {lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40, type: linux}
 
 host_luns_data:
-  - {lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20, type: linux}
 
 host_luns_logs:
-  - {lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40}
-  - {lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40, type: linux}
 
 # Oracle db log mode: true or false
 log_archive_mode: true

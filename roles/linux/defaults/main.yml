@@ -12,3 +12,5 @@ oracle_reco: /u03/orareco
 
 oracle_user: oracle
 oracle_install_group: oinstall
+
+iscsi_replacement_timeout: 5

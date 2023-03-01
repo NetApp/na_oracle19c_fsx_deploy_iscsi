@@ -18,14 +18,10 @@ fsx_cluster_ip: 172.30.14.19
 fsx_inter_ip: 172.30.14.4
 
 #Please Enter FSx SVM name and management IP
-fsx_svm_name: svm_ora
 fsx_svm_mgmt_lif: 172.30.14.5
 
 #Please Enter NFS Lif for fsx vserver (Once FSx is Created Add this Variable to all templates)
 fsx_nfs_lif: 172.30.14.5
-
-# CA_signed_certificates (ONLY CHANGE to 'true' IF YOU ARE USING CA SIGNED CERTIFICATES
-ca_signed_certs: false
 
 # iSCSI volumes/luns. Volume named after hosts name followed by logical volumes names for oracle host 1.
 # For multiple hosts deployment, add addtional volumes for addtional hosts and also add the luns list to 
@@ -34,23 +30,23 @@ ca_signed_certs: false
 # u02 - Oracle data
 # u03 - Oracle redo
 
-ora_vols_iscsi:
+fsx_vols_iscsi:
   - {vol_name: "{{groups.oracle[0]}}_u01", vol_size:  50, type: linux, aggr_name: aggr1}
   - {vol_name: "{{groups.oracle[0]}}_u02", vol_size: 100, type: linux, aggr_name: aggr1}
   - {vol_name: "{{groups.oracle[0]}}_u03", vol_size: 100, type: linux, aggr_name: aggr1}
 
-ora_luns_biny:
-  - {lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40}
+fsx_luns_biny:
+  - {vol_name: "{{groups.oracle[0]}}_u01", lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40, type: linux}
 
-ora_luns_data:
-  - {lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20}
-  - {lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20}
+fsx_luns_data:
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20, type: linux}
 
-ora_luns_logs:
-  - {lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40}
-  - {lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40}
+fsx_luns_logs:
+  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40, type: linux}
+  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40, type: linux}
 
 #############################################################################################################
 ###                   Linux env specific config variables                                                 ###
