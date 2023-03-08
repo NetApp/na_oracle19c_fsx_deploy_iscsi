@@ -13,20 +13,7 @@
   tags:
     - requirements_config
 
-- name: ONTAP Setup and Storage Config for Oracle
-  collections:
-    - netapp.ontap
-  hosts: "{{ hosts_group | default ('ontap') }}"
-  connection: local
-  gather_facts: False
-  vars_files:
-    - roles/ontap/defaults/main.yml    
-  roles:
-    - role: ontap
-  tags:
-    - ontap_config
-
-- name: Oracle Linux Setup and Storage Config for Oracle
+- name: Linux Setup and Storage Config for Oracle
   hosts: oracle
   gather_facts: True
   vars_files:
@@ -35,6 +22,21 @@
     - role: linux
   tags:
     - linux_config
+
+
+- name: ONTAP Setup and Storage Config for Oracle
+  collections:
+    - netapp.ontap
+  hosts: "{{ hosts_group | default ('ontap') }}"
+  user: "{{ username }}"
+  connection: local
+  gather_facts: False
+  vars_files:
+    - roles/ontap/defaults/main.yml    
+  roles:
+    - role: ontap
+  tags:
+    - ontap_config
 
 - name: Oracle installation and configuration
   hosts: oracle

@@ -24,29 +24,42 @@ fsx_svm_mgmt_lif: 172.30.14.5
 fsx_nfs_lif: 172.30.14.5
 
 # iSCSI volumes/luns. Volume named after hosts name followed by logical volumes names for oracle host 1.
-# For multiple hosts deployment, add addtional volumes for addtional hosts and also add the luns list to 
-# host_vars as host_luns_iscsi variable.
+# For multiple hosts deployment, add more vols/luns for each addtional host, e.g. {{groups.oracle[1]}}_u01/2/3
+# and also add the luns list to host_vars as host_luns_iscsi variable for each host to be deployed.
 # u01 - Oracle binary
 # u02 - Oracle data
 # u03 - Oracle redo
 
 fsx_vols_iscsi:
-  - {vol_name: "{{groups.oracle[0]}}_u01", vol_size:  50, type: linux, aggr_name: aggr1}
-  - {vol_name: "{{groups.oracle[0]}}_u02", vol_size: 100, type: linux, aggr_name: aggr1}
-  - {vol_name: "{{groups.oracle[0]}}_u03", vol_size: 100, type: linux, aggr_name: aggr1}
+  - {host: ora_01, vol_name: ora_01_u01, vol_size:  50, lun_name: ora_01_u01_01, lun_size: 40}
+  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_01, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_02, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_03, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_04, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_u03, vol_size: 100, lun_name: ora_01_u03_01, lun_size: 40}
+  - {host: ora_01, vol_name: ora_01_u03, vol_size: 100, lun_name: ora_01_u03_02, lun_size: 40}
 
-fsx_luns_biny:
-  - {vol_name: "{{groups.oracle[0]}}_u01", lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40, type: linux}
+#fsx_vols_iscsi:
+#  - {host: ora_01, vol_name: ora_01_u01, vol_size:  50, lun_name: [ora_01_u01_01], lun_size: 40}
+#  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: [ora_01_u02_01,ora_01_u02_02,ora_01_u02_03,ora_01_u02_04], lun_size: 20}
+#  - {host: ora_01, vol_name: ora_01_u03, vol_size: 100, lun_name: [ora_01_u03_01,ora_01_u03_02], lun_size: 40}
+#fsx_vols_iscsi:
+#  - {vol_name: "{{groups.oracle[0]}}_u01", vol_size:  50, type: linux, aggr_name: aggr1}
+#  - {vol_name: "{{groups.oracle[0]}}_u02", vol_size: 100, type: linux, aggr_name: aggr1}
+#  - {vol_name: "{{groups.oracle[0]}}_u03", vol_size: 100, type: linux, aggr_name: aggr1}
 
-fsx_luns_data:
-  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20, type: linux}
-  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20, type: linux}
-  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20, type: linux}
-  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20, type: linux}
+#fsx_luns_biny:
+#  - {vol_name: "{{groups.oracle[0]}}_u01", lun_name: "{{groups.oracle[0]}}_u01_01", lun_size:  40, type: linux}
 
-fsx_luns_logs:
-  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40, type: linux}
-  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40, type: linux}
+#fsx_luns_data:
+#  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_01", lun_size:  20, type: linux}
+#  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_02", lun_size:  20, type: linux}
+#  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_03", lun_size:  20, type: linux}
+#  - {vol_name: "{{groups.oracle[0]}}_u02", lun_name: "{{groups.oracle[0]}}_u02_04", lun_size:  20, type: linux}
+
+#fsx_luns_logs:
+#  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_01", lun_size:  40, type: linux}
+#  - {vol_name: "{{groups.oracle[0]}}_u03", lun_name: "{{groups.oracle[0]}}_u03_02", lun_size:  40, type: linux}
 
 #############################################################################################################
 ###                   Linux env specific config variables                                                 ###

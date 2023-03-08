@@ -1,0 +1,25 @@
+# ----------------------------------------------------------------------------------------------------------------------
+# Import and configure FSx storage in EC2 instance 
+# Setup multipath for connection redundancy
+# ----------------------------------------------------------------------------------------------------------------------
+- block:
+    - name: Discover and connect to iscsi targets to FSx storage portal addresses
+      open_iscsi:
+        portal: '{{ item }}'
+        login: yes
+        discover: yes
+      become: true
+      loop:
+        - '{{ fsx_iscsi_1 }}'
+        - '{{ fsx_iscsi_2 }}'
+      tags:
+        - iscsi_connect
+
+    - name: Import luns by scan SCSI channels
+      shell: rescan-scsi-bus.sh
+      become: true
+      tags:
+        - scan_scsi_bus
+
+  tags:
+    - iscsi_config

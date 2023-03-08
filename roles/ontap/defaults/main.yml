@@ -6,6 +6,16 @@ ca_signed_certs: false
 username: "fsxadmin"
 password: "NetApp!23"
 
+# Protocol
+data_protocol: iscsi
+
+# Vol/lun attributes
+aggr_name: aggr1
+os_type: linux
+security_style: unix
+tiering_policy: "snapshot-only"
+snapshot_policy: none
+snapshot_delete: oldest_first
 
 
 

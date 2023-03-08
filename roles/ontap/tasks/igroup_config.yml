@@ -7,16 +7,16 @@
         password: '{{ password }}'
         state: present
         vserver: '{{ fsx_svm_name }}'
-        initiator: '{{ item.1 }}'
-        ostype: '{{ item.0.os_type }}'
+        initiator: "{{ iqn }}"
+        ostype: '{{ os_type }}'
         initiator_group_type: '{{ data_protocol }}'
-        name: '{{ item.0.name }}'
+        name: '{{ item }}'
         https: true
         validate_certs: false
-      with_subelements:
-        - '{{ fsx_igroup }}'
-        - iqn
-      tags: create_igroup
+      with_items:
+        - "{{ groups['oracle'] }}"
+      tags: 
+        - create_igroup
 
     - name: Map lun to DB server initiators groups for lun access
       na_ontap_lun_map:
@@ -25,12 +25,12 @@
         password: '{{ password }}'
         state: present
         vserver: '{{ fsx_svm_name }}'
-        initiator_group_name: '{{ item.igroup_name }}'
+        initiator_group_name: '{{ item.host }}'
         path: "/vol/{{ item.vol_name }}/{{ item.lun_name }}"
         https: true
         validate_certs: false
       with_items:
-        - '{{ fsx_vol_iscsi }}'
+        - '{{ fsx_vols_iscsi }}'
       tags:
         - map_igroup
   tags:

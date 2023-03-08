@@ -1,6 +1,6 @@
 #ONTAP Host
 [ontap]
-172.30.15.35
+172.30.15.73
 
 #Oracle hosts
 [oracle]

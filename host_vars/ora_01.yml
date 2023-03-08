@@ -1,7 +1,7 @@
 # User configurable Oracle host specific parameters
 
 # Oracle host IP address
-ansible_host: 172.30.15.11
+ansible_host: 172.30.15.5
 
 # Oracle iSCSI luns, match up to ora_luns_iscsi in vars.yml file for each host to be deployed
 host_luns_biny:

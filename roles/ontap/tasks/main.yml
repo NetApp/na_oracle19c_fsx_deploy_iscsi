@@ -11,6 +11,7 @@
         - create_vols
         - create_luns
         - create_vols_luns
+        - iscsi_config
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Provision DB volumes to be allocated to DB server
@@ -33,3 +34,13 @@
         - create_igroup
         - map_igroup
         - config_igroup
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Gather luns layout infor for DB
+# Delegate luns IDs to DB host for iscsi configuration
+# ----------------------------------------------------------------------------------------------------------------------
+    - name: Gather FSx luns info 
+      include_tasks: gather_lun_info.yml
+      tags:
+        - gather_lun_info
+

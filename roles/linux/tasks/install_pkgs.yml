@@ -19,6 +19,50 @@
       tags:
         - install_iscsi_utils
 
+    - name: Update iSCSI replacement timeout parameter
+      ansible.builtin.lineinfile:
+        path: '/etc/iscsi/iscsid.conf'
+        state: present
+        regexp: '^node.session.timeo.replacement_timeout'
+        line: "node.session.timeo.replacement_timeout = {{ iscsi_replacement_timeout }}"
+      become: true
+      tags:
+        - update_iscsi_timeout
+
+    - name: Start and enable iscsid service
+      ansible.builtin.service:
+        name: 'iscsid'
+        enabled: true
+        state: 'started'
+      become: true
+      tags:
+        - start_iscsi
+
+    - name: Install device-mapper-multipath
+      yum:
+        name: device-mapper-multipath
+        state: present
+      become: true
+      tags:
+        - iscsi_multipath
+
+    - name: Confgure iscsi multipath setting
+      template:
+        src: 'multipath.alua'
+        dest: '/etc/multipath.conf'
+      become: true
+      tags:
+        - iscsi_multipath
+
+    - name: Start and enable multipathd service
+      service:
+        name: 'multipathd'
+        enabled: true
+        state: 'started'
+      become: true
+      tags:
+        - iscsi_multipath
+
     - name: Copy NetApp Linux host utility file to DB servers
       ansible.builtin.copy:
         src: "netapp_linux_unified_host_utilities-7-1.x86_64.rpm"
@@ -34,13 +78,5 @@
       become: true
       tags:
         - install_netapp_utl
-
-    - name: Update iSCSI replacement timeout parameter
-      ansible.builtin.lineinfile:
-        path: '/etc/iscsi/iscsid.conf'
-        state: present
-        regexp: '^node.session.timeo.replacement_timeout'
-        line: "node.session.timeo.replacement_timeout = {{ iscsi_replacement_timeout }}"
-      become: true
-      tags:
-        - update_iscsi_timeout
+  tags:
+    - inst_pkgs
