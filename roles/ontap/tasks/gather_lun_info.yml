@@ -1,26 +1,34 @@
 ---
 - block:
     - name: Gather FSx iscsi addresses and svm name
-      na_ontap_info:
+      na_ontap_rest_info:
         hostname: '{{ inventory_hostname }}'
         username: '{{ username }}'
         password: '{{ password }}'
         validate_certs: false
         https: true
+        use_python_keys: true
         gather_subset:
-          - lun_info
-        desired_attributes:
-            serial-hex:
-      register: lun_info
+          - storage/luns
+        fields:     
+          - 'serial_number'
+      register: results
+
+    - set_fact:
+        ora_biny_sn: "{{ results['ontap_info']['storage_luns']|json_query('records[?contains(name, `u01`)].serial_number') | join(', ') }}"
+
+    - set_fact:
+        ora_data_sn: "{{ results['ontap_info']['storage_luns']|json_query('records[?contains(name, `u02`)].serial_number') | join(', ') }}"
+
+    - set_fact:
+        ora_logs_sn: "{{ results['ontap_info']['storage_luns']|json_query('records[?contains(name, `u03`)].serial_number') | join(', ') }}"
 
     - debug:
-        msg: "{{ lun_info }}"
-         
-#    - set_fact:
-#        fsx_svm_name: "{{ ontap.ontap_info.vserver_info[item].vserver_name }}"
-#      with_items: "{{ ontap.ontap_info.vserver_info }}"
-#      when: 
-#        - ontap.ontap_info.vserver_info[item].vserver_type == "data"
+        msg: 
+          - "{{ ora_biny_sn }}"
+          - "{{ ora_data_sn }}"
+          - "{{ ora_logs_sn }}"
+
 
 #    - set_fact:
 #        iscsi_1: "{{ ontap.ontap_info.net_interface_info[item].address }}"
