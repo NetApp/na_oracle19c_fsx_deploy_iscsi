@@ -11,7 +11,7 @@
         - create_vols
         - create_luns
         - create_vols_luns
-        - iscsi_config
+        - storage_config
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Provision DB volumes to be allocated to DB server
@@ -43,4 +43,5 @@
       include_tasks: gather_lun_info.yml
       tags:
         - gather_lun_info
-
+        - storage_config
+        - ora_data_lun_init

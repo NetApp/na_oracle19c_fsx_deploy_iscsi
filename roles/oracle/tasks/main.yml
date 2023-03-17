@@ -5,9 +5,13 @@
 # Setup multipath for connection redundancy
 # ----------------------------------------------------------------------------------------------------------------------
     - name: Import and configure FSx storage for iSCSI connection
-      include_tasks: iscsi_config.yml
+      include_tasks: storage_config.yml
       tags:
-        - iscsi_config
+        - iscsi_config        
+        - ora_bin_partition
+        - ora_bin_format
+        - ora_u01_owner_perm
+        - storage_config
 
 # ----------------------------------------------------------------------------------------------------------------------
 # DB software only installation tasks block
@@ -16,6 +20,10 @@
     - name: Oracle software only install
       include_tasks: oracle_install.yml
       tags:
+        - ora_dirs
+        - ora_unpack_grid_archive
+        - ora_grid_setup
+        - ora_data_lun_init
         - software_only_install
         - gen_db_install_rsp
 

@@ -23,7 +23,7 @@
         tiering_policy: '{{ tiering_policy }}'
         use_rest: auto
       with_items:
-        - '{{ fsx_vols_iscsi }}'
+        - '{{ fsx_vols_iscsi }}' 
       tags:
         - create_vols
 

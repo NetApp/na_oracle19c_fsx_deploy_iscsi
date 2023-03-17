@@ -31,13 +31,13 @@ fsx_nfs_lif: 172.30.14.5
 # u03 - Oracle redo
 
 fsx_vols_iscsi:
-  - {host: ora_01, vol_name: ora_01_u01, vol_size:  50, lun_name: ora_01_u01_01, lun_size: 40}
-  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_01, lun_size: 20}
-  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_02, lun_size: 20}
-  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_03, lun_size: 20}
-  - {host: ora_01, vol_name: ora_01_u02, vol_size: 100, lun_name: ora_01_u02_04, lun_size: 20}
-  - {host: ora_01, vol_name: ora_01_u03, vol_size: 100, lun_name: ora_01_u03_01, lun_size: 40}
-  - {host: ora_01, vol_name: ora_01_u03, vol_size: 100, lun_name: ora_01_u03_02, lun_size: 40}
+  - {host: ora_01, vol_name: ora_01_biny, vol_size:  50, lun_name: ora_01_biny_01, lun_size: 40}
+  - {host: ora_01, vol_name: ora_01_data, vol_size: 100, lun_name: ora_01_data_01, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_data, vol_size: 100, lun_name: ora_01_data_02, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_data, vol_size: 100, lun_name: ora_01_data_03, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_data, vol_size: 100, lun_name: ora_01_data_04, lun_size: 20}
+  - {host: ora_01, vol_name: ora_01_logs, vol_size: 100, lun_name: ora_01_logs_01, lun_size: 40}
+  - {host: ora_01, vol_name: ora_01_logs, vol_size: 100, lun_name: ora_01_logs_02, lun_size: 40}
 
 #fsx_vols_iscsi:
 #  - {host: ora_01, vol_name: ora_01_u01, vol_size:  50, lun_name: [ora_01_u01_01], lun_size: 40}
@@ -65,11 +65,11 @@ fsx_vols_iscsi:
 ###                   Linux env specific config variables                                                 ###
 #############################################################################################################
 
-# Mount points or logical volumes name
+# Mount points for Oracle binary
 mount_points:
   - /u01
-  - /u02
-  - /u03
+#  - /u02
+#  - /u03
 
 # RHEL subscription if available
 redhat_sub_username: allen.cao@netapp.com	       	

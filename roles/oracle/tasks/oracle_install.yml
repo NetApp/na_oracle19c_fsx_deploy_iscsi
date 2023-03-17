@@ -1,34 +1,88 @@
 ---
 # ----------------------------------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
 # DB software only installation tasks block
 # Execute 19.3 base installer and applied 19.8 patch in single installation
 # ----------------------------------------------------------------------------------------------------------------------
-# ----------------------------------------------------------------------------------------------------------------------
 - block:
-    - name: Create folder for Oracle installation files
-      file:
+    - name: Create Oracle base directory
+      ansible.builtin.file:
         state: directory
-        path: '{{ installation_folder }}'
+        path: '{{ oracle_base }}'
         owner: '{{ oracle_user }}'
         group: '{{ oracle_install_group }}'
       become: true
+      tags:
+        - ora_dirs
 
-    - name: Create folder for installer files
-      file:
+    - name: Create Oracle inventory directory
+      ansible.builtin.file:
         state: directory
-        path: '{{ installer_dir }}'
+        path: '{{ oracle_invt }}'
         owner: '{{ oracle_user }}'
         group: '{{ oracle_install_group }}'
       become: true
+      tags:
+        - ora_dirs
 
-    - name: Unpack Oracle 19c installer files
+    - name: Change ora directory permission
+      ansible.builtin.file:
+        state: directory
+        path: '{{ oracle_root }}'
+        mode: 0775
+        recurse: yes
+      become: true
+      tags:
+        - ora_dirs
+
+    - name: Create folder for Oracle grid installation files
+      ansible.builtin.file:
+        state: directory
+        path: '{{ grid_home }}'
+        owner: '{{ oracle_user }}'
+        group: '{{ oracle_install_group }}'
+      become: true
+      tags:
+        - ora_dirs
+
+    - name: Unpack Oracle 19c grid installer files
       ansible.builtin.unarchive:
         src: "{{ installer_dir }}/{{ installer_archives[0] }}"
-        dest: "{{ installation_folder }}/"
+        dest: "{{ grid_home }}/"
         remote_src: yes
       become: true
       become_user: '{{ oracle_user }}'
+      tags:
+        - ora_unpack_grid_archive
+
+    - name: Set ORACLE_HOME and ORACLE_BASE for root user
+      ansible.builtin.lineinfile:
+        dest: "/root/.bash_profile"
+        line: "export ORACLE_BASE=/tmp; export ORACLE_HOME={{ grid_home }};PATH=$PATH:$ORACLE_HOME/bin"
+      become: true
+      tags:
+        - ora_grid_setup
+
+    - name: Convert data lun serial number to hex
+      ansible.builtin.shell: "echo '{{ item }}' | tr -d '\n' | xxd -ps "
+      become: true
+      loop: "{{ ora_data_sn.split(',') }}"
+      register: datahex
+      tags:
+        - ora_data_lun_init
+ 
+    - debug:
+        msg: "{{ item.value | select ('match', '^206c(.*)$') | list }}"
+      loop: "{{ datahex['results'] }}" 
+      tags: 
+        - ora_data_lun_init
+
+    - name: Initailize ASM data DG disks
+      ansible.builtin.command: "asmcmd afd_label DATA{{ lookup('ansible.utils.index_of', item) }} /dev/mapper/{{ vendor_id }}{{ item }}" 
+      loop:
+        - "{{ datahex['results'] | json_query(stdout_lines) }}"
+      become: true
+      tags:
+        - ora_data_lun_init
 
     - name: Delete existing OPatch directory in oracle home
       ansible.builtin.file:

@@ -49,4 +49,4 @@
     - set_fra_res
     - create_vols_luns
     - create_igroup
-    - iscsi_config
+    - storage_config
